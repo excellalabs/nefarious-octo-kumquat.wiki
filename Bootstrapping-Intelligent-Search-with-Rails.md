@@ -60,9 +60,11 @@ We can see our results of questions that came back below.
   Question Load (0.7ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" = 1
  => [#<Question id: 1, text: "What color is the sky?", slug: "what_color_is_the_sky", blurb: nil, answer: nil, created_at: "2015-09-24 16:44:47", updated_at: "2015-09-24 16:44:47">] 
 ```
+
 #### Creating views for searching
 - create a view
 
+### 3. Polish and Fancy Stuff
 #### Applying SearchJoy and search conversions
 - tracking searches, converting, boost by conversion rate, show off default searchjoy views.
 
