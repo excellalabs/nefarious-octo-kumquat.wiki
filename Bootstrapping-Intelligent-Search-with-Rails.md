@@ -1,5 +1,6 @@
 ### Pre-reqs
 - Postgres running locally
+- Heroku account
 
 ### Setup
 #### Local Setup
@@ -13,7 +14,7 @@ rake db:migrate
 gem 'searchkick'
 gem 'searchjoy'
 ```
-
+#### Heroku Setup
 - initial heroku deploy, add a heroku pipeline(?)
 - Procfile, need to add puma for the webserver, pg bc no sqlite3 for heroku.
 
