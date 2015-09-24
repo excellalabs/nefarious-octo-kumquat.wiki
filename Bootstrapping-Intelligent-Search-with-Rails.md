@@ -1,6 +1,7 @@
 ### Pre-reqs
 - Postgres running locally
 - Heroku account
+- Linux
 
 ### 1. Setup
 #### Local Setup
