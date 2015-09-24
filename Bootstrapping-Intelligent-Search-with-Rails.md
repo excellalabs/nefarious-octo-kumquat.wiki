@@ -15,8 +15,11 @@ gem 'searchkick'
 gem 'searchjoy'
 ```
 #### Heroku Setup
-- initial heroku deploy, add a heroku pipeline(?)
-- Procfile, need to add puma for the webserver, pg bc no sqlite3 for heroku.
+- Initialize a git repository in your local root project folder, and add Heroku as an origin (add link to this).
+- Create Procfile
+- Add puma as the webserver
+- Postgres b/c no sqlite3 for Heroku.
+- Deploy to Heroku
 
 install elasticsearch locally (?) http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
 
