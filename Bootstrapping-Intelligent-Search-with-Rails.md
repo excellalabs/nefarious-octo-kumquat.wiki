@@ -24,6 +24,7 @@ gem 'searchjoy'
 #### ElasticSearch Setup
 ##### Local
 - install elasticsearch locally (?) http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
+
 ##### Heroku
 
 #### First pass
