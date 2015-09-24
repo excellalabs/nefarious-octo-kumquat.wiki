@@ -29,7 +29,7 @@ gem 'searchjoy'
 ##### Heroku
 - Add free tier of ElasticSearch (w/ link)
 
-#### 2. Search
+### 2. Search
  - sentence about what has been done so far.
 - Go to newly scaffolded `/questions` page.
 - Create a new Question, see that question exists, yay.
