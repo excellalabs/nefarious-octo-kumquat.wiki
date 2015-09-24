@@ -2,6 +2,7 @@
 - Postgres running locally
 
 ### Setup
+#### Local Setup
 ```ruby
 rails new search_app 
 rails g scaffold Question text:string slug:string blurb:string, answer:string
