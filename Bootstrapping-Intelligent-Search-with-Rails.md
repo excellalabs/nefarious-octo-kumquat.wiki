@@ -1,4 +1,4 @@
-### Pre-reqs
+### 0. Pre-reqs
 - Postgres running locally
 - Heroku account
 - Linux
