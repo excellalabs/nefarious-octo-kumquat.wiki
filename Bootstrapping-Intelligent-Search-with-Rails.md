@@ -2,7 +2,7 @@
 - Postgres running locally
 - Heroku account
 
-### Setup
+### 1. Setup
 #### Local Setup
 ```ruby
 rails new search_app 
@@ -27,7 +27,7 @@ gem 'searchjoy'
 
 ##### Heroku
 
-#### First pass
+#### 2. Search
  - sentence about what has been done so far.
 - Go to newly scaffolded `/questions` page.
 - Create a new Question, see that question exists, yay.
