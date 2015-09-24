@@ -70,3 +70,5 @@ We can see our results of questions that came back below.
 - tracking searches, converting, boost by conversion rate, show off default searchjoy views.
 
 #### Deploying to heroku with nightly cron job to reindex
+- Setup Cron in Herkou
+- Calls rake task that reindexes
