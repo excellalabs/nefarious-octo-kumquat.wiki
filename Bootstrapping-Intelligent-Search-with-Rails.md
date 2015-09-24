@@ -21,8 +21,10 @@ gem 'searchjoy'
 - Postgres b/c no sqlite3 for Heroku.
 - Deploy to Heroku
 
-install elasticsearch locally (?) http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
-
+#### ElasticSearch Setup
+##### Local
+- install elasticsearch locally (?) http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
+##### Heroku
 #### First pass
  - sentence about what has been done so far.
 - Go to newly scaffolded `/questions` page.
