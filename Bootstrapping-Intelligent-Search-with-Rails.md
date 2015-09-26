@@ -4,6 +4,9 @@
 - Linux
 
 ### 1. Setup
+
+Paragraph about what we are trying to accomplish and why. 
+ 
 #### Local Setup
 ```ruby
 rails new search_app 
