@@ -4,7 +4,7 @@ Search is a common problem in web development. Whether it's a personal project o
 
 
 ### Prerequisites
-For the purposes of this overview, we will assume that readers have PostgreSQL installed locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume linux for local development. Some basic Ruby and Rails knowledge is expected, as we won't dive into the nitty gritty of the Rails framework.
+For the purposes of this overview, we will assume that readers have PostgreSQL installed locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume Linux for local development. Some basic Ruby and Rails knowledge is expected, as we won't dive into the nitty gritty of the Rails framework.
 
 ### 1. Setup
 
