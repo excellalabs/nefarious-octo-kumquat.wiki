@@ -1,11 +1,10 @@
 ### Introduction
-Search is a common problem in web development. Whether it's a personal project or work for a client or employer, searching is the de facto method for finding information in modern web applications. Therefore, knowing how to quickly get a powerful and robust search engine up and running is a way to save some time and heartache on the path to building your next big web app. Rails is a very common web development framework, and as such benefits from a large open source community. Below we will discuss some general steps to get a basic application with search functionality up and running. Additionally, we will explore some helpful open source Gems that you can use to programmatically improve search results for your application's users. In the end we will build the scaffolding for an app that learns and continually improves it's search results.
+Search is a common problem in web development. Whether it's a personal project or work for a client or employer, searching is the de facto method for finding information in modern web applications. Therefore, knowing how to quickly get a powerful and robust search engine up and running is a way to save some time and heartache on the path to building your next big web app. Below we will discuss some general steps to get a basic application with search functionality up and running.  Rails is a very common web development framework, and as such benefits from a large open source community. We will explore some helpful open source Gems that you can use to programmatically improve search results for your application's users. In the end we will build the scaffolding for an app that learns and continually improves it's search results.
 
 
 
 ### Prerequisites
-For the purposes of this overview, we will assume that readers have PostgreSQL installed locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume linux for local development.
-
+For the purposes of this overview, we will assume that readers have PostgreSQL installed locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume linux for local development. Some basic Ruby and Rails knowledge is expected, as we won't dive into the nitty gritty of the Rails framework.
 
 ### 1. Setup
 
