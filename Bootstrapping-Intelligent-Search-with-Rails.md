@@ -1,3 +1,4 @@
+### Intro
 Search is a common problem in web development. Whether it's a personal project or work for a client or employer, searching is the de facto method for finding information in modern web applications. Therefore, knowing how to quickly get a powerful and robust search engine up and running is a way to save some time and heartache on the path to building your next big web app. Rails is a very common web development framework, and as such benefits from a large open source community. Below we will discuss some general steps to get a basic application with search functionality up and running. Additionally, we will explore some helpful open source Gems that you can use to programmatically improve search results for your application's users. In the end we will build the scaffolding for an app that learns and continually improves it's search results.
 
 
