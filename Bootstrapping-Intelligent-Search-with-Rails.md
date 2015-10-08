@@ -89,7 +89,10 @@ mount Searchjoy::Engine, at: "admin/searchjoy"
 
 Now we just need to tell searchkick to track our searches. Simply change our search query to `@results = Question.search(params[:query], track: true).results`
 
+Below is a search for `is`. I will click on the last question to initiate a conversion. Ill repeat this a few times just to convert the lower question a few times.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/before_results.jpg)
+
+Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
 ### 3. Polish and Fancy Stuff
