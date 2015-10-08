@@ -95,6 +95,13 @@ Below is a search for `is`. I will click on the last question to initiate a conv
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
+
+Lets push what we have so far to heroku with `git push heroku master`. Now lets add our heroku elasticsearch addon and set the proper environment variables.
+```ruby
+heroku addons:add searchbox:starter
+heroku config:add ELASTICSEARCH_URL=`heroku config:get SEARCHBOX_URL`
+```
+
 ### 3. Polish and Fancy Stuff
 #### Applying SearchJoy and search conversions
 - tracking searches, converting, boost by conversion rate, show off default searchjoy views.
