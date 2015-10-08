@@ -73,6 +73,23 @@ We can see our results of questions that came back below.
 #### Creating views for searching
 - create a view
 
+#### Tracking searches
+Now that we have the ability to search and view search results we can set up conversion analytics with SearchJoy. `sentence about conversions` [Search Joy](https://github.com/ankane/searchjoy) is another great tool from the same creator of SearchKick.
+SearchJoy easily allows us to track which questions are getting chosen more often. We can use this data to automatically have popular questions (questions which are chosen more often in our case) float to the top of our results page.
+
+```ruby
+gem "searchjoy"
+rails generate searchjoy:install
+rake db:migrate
+
+# mount the engine
+# routes.rb
+mount Searchjoy::Engine, at: "admin/searchjoy"
+```
+
+Now we just need to tell searchkick to track our searches. Simply change our search query to `@results = Question.search(params[:query], track: true).results`
+
+
 ### 3. Polish and Fancy Stuff
 #### Applying SearchJoy and search conversions
 - tracking searches, converting, boost by conversion rate, show off default searchjoy views.
