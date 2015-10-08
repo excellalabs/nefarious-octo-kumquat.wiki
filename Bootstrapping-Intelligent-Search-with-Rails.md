@@ -89,6 +89,8 @@ mount Searchjoy::Engine, at: "admin/searchjoy"
 
 Now we just need to tell searchkick to track our searches. Simply change our search query to `@results = Question.search(params[:query], track: true).results`
 
+![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/before_results.jpg)
+![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
 ### 3. Polish and Fancy Stuff
 #### Applying SearchJoy and search conversions
