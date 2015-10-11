@@ -77,7 +77,7 @@ Heroku will provide you with a secret token by default, but you'll need to refer
 production:
   secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
 ```
-
+### Search
 #### ElasticSearch Setup
 
 In order to index objects for searching locally, Elasticsearch will need to be installed and turned on with `brew install elasticsearch`. You can check if Elasticsearch is up and running by opening up a separate terminal window and running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
@@ -177,4 +177,8 @@ Open the scheduler application:
 ```
 heroku addons:open scheduler
 ```
-Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). Given a command with more complexity, Heroku users can define custom Rake tasks in their rails applications and use the scheduler to execute them. Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via SearchJoy to provide insight into what users are searching.
+Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). Given a reindex command with more complexity, Heroku users can define custom Rake tasks in their rails applications and use the scheduler to execute them.
+
+### Wrap-up
+
+Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via SearchJoy to provide insight into what users are searching.
