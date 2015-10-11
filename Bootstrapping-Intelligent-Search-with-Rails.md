@@ -163,6 +163,7 @@ Lets push what we have so far to heroku with `git push heroku master`. Now lets 
 heroku addons:add searchbox:starter
 heroku config:add ELASTICSEARCH_URL=`heroku config:get SEARCHBOX_URL`
 ```
+Before we execute a search in our production app, we must index all the questions in production. Assuming we have already migrated our database, lets run the reindex command on our Question model `heroku run rake searchkick:reindex CLASS=Question`.
 
 #### Deploying to heroku with nightly cron job to reindex
 - Setup Cron in Herkou
