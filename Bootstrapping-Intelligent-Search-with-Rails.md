@@ -79,6 +79,8 @@ production:
 ```
 
 #### ElasticSearch Setup
+
+In order to index objects for searching locally, Elasticsearch will need to be installed and turned on with `brew install elasticsearch`. You can check if Elasticsearch is up and running by opening up a separate terminal window and running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html). 
 ##### Local
 - Install elasticsearch locally (?) http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
 - Hook up to rails
