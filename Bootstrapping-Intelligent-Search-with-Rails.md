@@ -13,6 +13,9 @@ For the purposes of this overview, we will assume that readers have PostgreSQL i
 Since our goal is to quickly bootstrap this application, let's get started with the Rails app scaffolding!
  
 #### Local Setup
+
+The following commands set up your rails folder structure, creates a question migration, and runs the migration to set up the question table in your database. If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly.
+
 ```ruby
 rails new search_app 
 rails g scaffold Question text:string slug:string blurb:string, answer:string
