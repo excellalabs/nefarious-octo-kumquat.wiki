@@ -169,7 +169,7 @@ Before we execute a search in our production app, we must index all the question
 heroku run rake searchkick:reindex CLASS=Question
 ```
 
-#### Deploying to heroku with nightly cron job to reindex
+#### Deploying to heroku with a nightly cron job to reindex
 
 In order for our search results to improve based on user searches and conversions, we need to continually reindex our data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and it's users. To install the scheduler, run: 
 ```
