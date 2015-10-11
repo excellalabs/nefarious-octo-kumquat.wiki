@@ -86,9 +86,10 @@ In order to index objects for searching locally, Elasticsearch will need to be i
 
 #### Data for Search
 
-Now that we've set up the Elasticsearch server locally, and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`
+Now that we've set up the Elasticsearch server locally, and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" and "What is a good programming language?."
 
-- Create a new Question, see that question exists, yay.
+
+#### Setup Question Model
 - Add searchkick to our Question model
 ```ruby
 class Question < ActiveRecord::Base
