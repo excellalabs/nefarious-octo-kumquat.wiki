@@ -157,6 +157,7 @@ Below is a search for `is`. I will click on the last question to initiate a conv
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
+#### Search on Heroku
 
 Lets push what we have so far to heroku with `git push heroku master`. Now lets add our heroku elasticsearch addon and set the proper environment variables.
 ```ruby
