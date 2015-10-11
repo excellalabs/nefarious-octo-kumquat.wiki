@@ -30,7 +30,7 @@ gem 'searchjoy'
 ```
 #### Heroku Setup
 
-The first step in setting up Heroku for deployment is creating a new application in your heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes.
+The first step in setting up Heroku for deployment is creating a new application in your heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes. We'll need this application name for deploying. 
 
 Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
 
