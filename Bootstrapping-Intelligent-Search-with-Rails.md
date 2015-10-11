@@ -22,7 +22,7 @@ rails g scaffold Question text:string slug:string blurb:string, answer:string
 rake db:migrate 
 ```
 
-If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly.
+If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly. Add the following configuration (with the associated values in your secrets.yml file) to `database.yml`.
 
 ```
 default: &default
