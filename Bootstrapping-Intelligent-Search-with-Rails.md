@@ -27,7 +27,7 @@ gem 'searchjoy'
 ```
 #### Heroku Setup
 
-In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running 'brew install git' in your local environment. Next, initialize a new repository by running 'git init' in the root directory of your rails application.
+In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application.
 
 - Create Procfile
 - Add puma as the webserver
