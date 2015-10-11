@@ -90,16 +90,16 @@ Now that we've set up the Elasticsearch server locally and created the database 
 
 
 #### Setup Question Model
-- Add searchkick to our Question model
+It's time for the final step in order to implement search functionality. Since the Searchkick gem is already installed in our Rails app, we can add searchkick to the Question model. This will allow Question records to be indexed and searched by Elasticsearch.
+
 ```ruby
 class Question < ActiveRecord::Base
   searchkick
 end
 ```
-Make sure we are running elasticsearch locally (`elasticsearch` in a different tab in OSX)
+Now that Elasticsearch is running and we've added searchkick to our application model, we can index all records for search with `rake searchkick:reindex:all`. We can quickly test that the search functionality works in our Rails console:
 
 ```ruby
-rake searchkick:reindex:all
 rails c
 Question.search('what')
 
