@@ -36,8 +36,13 @@ Heroku relies on Git for deploying applications. In order to deploy our app, we'
 
 Before we can add your Heroku application as a git remote, the [Heroku Toolbelt](https://toolbelt.heroku.com/) needs to be installed. After the toolbelt is installed, run `heroku git:remote -a app_name_here` in your root rails directory, replacing "app_name_here" with the name of your Heroku app.
 
-- Create Procfile
-- Add puma as the webserver
+Heroku uses something called a Procfile to determine which server technology to deploy along with your rails app. Create a file with the name `Procfile` with the following contents: 
+```ruby
+web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
+```
+
+Additionally, add `gem puma` to your Gemfile.
+
 - Postgres b/c no sqlite3 for Heroku.
 - Deploy to Heroku
 
