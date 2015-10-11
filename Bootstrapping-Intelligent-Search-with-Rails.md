@@ -119,7 +119,12 @@ We can see our results of questions that came back below.
 ```
 
 #### Creating views for searching
-- create a view
+We can quickly create a view and controller for searching the data we've set up. With a simple webform, POST search terms to a controller action in order to render results. Assuming we post under the key "query", we can execute a simple search using the "search" method on our model.
+```ruby
+def results
+  @query = Question.search(params[:query])
+end
+```
 
 #### Tracking searches
 Now that we have the ability to search and view search results we can set up conversion analytics with SearchJoy. `sentence about conversions` [Search Joy](https://github.com/ankane/searchjoy) is another great tool from the same creator of SearchKick.
