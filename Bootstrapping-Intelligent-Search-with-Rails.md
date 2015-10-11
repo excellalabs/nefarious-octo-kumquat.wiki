@@ -125,6 +125,15 @@ def results
   @query = Question.search(params[:query])
 end
 ```
+At a minimum, your search form should contain an input and a submit button:
+```
+<%= form_tag(search_path, method: :get) do %>
+  <%= text_field_tag(:query) %>
+  <%= submit_tag("Search") %>
+<% end %>
+```
+
+Now, all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
 #### Tracking searches
 Now that we have the ability to search and view search results we can set up conversion analytics with SearchJoy. `sentence about conversions` [Search Joy](https://github.com/ankane/searchjoy) is another great tool from the same creator of SearchKick.
