@@ -175,4 +175,8 @@ In order for our search results to improve based on user searches and conversion
 ```
 heroku addons:create scheduler:standard
 ```
-
+Open the scheduler application:
+```
+heroku addons:open scheduler
+```
+Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC).
