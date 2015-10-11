@@ -150,10 +150,6 @@ heroku addons:add searchbox:starter
 heroku config:add ELASTICSEARCH_URL=`heroku config:get SEARCHBOX_URL`
 ```
 
-### 3. Polish and Fancy Stuff
-#### Applying SearchJoy and search conversions
-- tracking searches, converting, boost by conversion rate, show off default searchjoy views.
-
 #### Deploying to heroku with nightly cron job to reindex
 - Setup Cron in Herkou
 - Calls rake task that reindexes
