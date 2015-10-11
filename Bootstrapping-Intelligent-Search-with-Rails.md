@@ -69,7 +69,7 @@ web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 
 Additionally, add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
 
-Now we can deploy to Heroku with `git push heroku master`. Heroku will detect that you have PostgreSQL installed if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
+Now we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
 
 #### ElasticSearch Setup
 ##### Local
