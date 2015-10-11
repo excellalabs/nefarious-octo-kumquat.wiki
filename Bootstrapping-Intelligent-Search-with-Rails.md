@@ -14,12 +14,38 @@ Since our goal is to quickly bootstrap this application, let's get started with 
  
 #### Local Setup
 
-The following commands set up your rails folder structure, creates a question migration, and runs the migration to set up the question table in your database. If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly.
+The following commands set up your rails folder structure, creates a question migration, and runs the migration to set up the question table in your database.
 
 ```ruby
 rails new search_app 
 rails g scaffold Question text:string slug:string blurb:string, answer:string
 rake db:migrate 
+```
+
+If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly.
+
+```
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  username: <%= Rails.application.secrets[:DATABASE_USERNAME] %>
+  password: <%= Rails.application.secrets[:DATABASE_PASSWORD] %>
+  host: <%= Rails.application.secrets[:DATABASE_IP] %>
+  port: 5432
+
+development:
+  <<: *default
+  database: simple_search
+
+test:
+  <<: *default
+  database: simple_search_test
+
+production:
+  <<: *default
+  database: simple_search_prod
+
 ```
 
 Add the following gems to your Gemfile, then run `bundle install`. 
