@@ -19,11 +19,15 @@ rails g scaffold Question text:string slug:string blurb:string, answer:string
 rake db:migrate 
 ```
 
+Add the following gems to your Gemfile, then run `bundle install`. 
+
 ```ruby
 gem 'searchkick'
 gem 'searchjoy'
 ```
 #### Heroku Setup
+
+In order to deploy our app, we're going to have to create a git repository on our local machine. 
 - Initialize a git repository in your local root project folder, and add Heroku as an origin (add link to this).
 - Create Procfile
 - Add puma as the webserver
