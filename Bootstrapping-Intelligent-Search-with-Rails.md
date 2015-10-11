@@ -84,7 +84,7 @@ In order to index objects for searching locally, Elasticsearch will need to be i
 
 - Install elasticsearch locally http://stackoverflow.com/questions/22850247/installing-elasticsearch-on-osx-mavericks, probably want to cover linux (& windows :-1: )
 
-### Data for Search
+#### Data for Search
 
 Now that we've set up the Elasticsearch server locally, and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`
 
