@@ -179,4 +179,4 @@ Open the scheduler application:
 ```
 heroku addons:open scheduler
 ```
-Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC).
+Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). Given a command with more complexity, Heroku users can define custom Rake tasks in their rails applications and use the scheduler to execute them. Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via SearchJoy to provide insight into what users are searching.
