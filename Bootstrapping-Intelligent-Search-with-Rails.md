@@ -67,9 +67,16 @@ Heroku uses something called a Procfile to determine which server technology to 
 web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 ```
 
-Additionally, add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
+Now add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
 
-Now we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
+At this point we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
+
+Heroku will provide you with a secret token by default, but you'll need to reference that in `secrets.yml` in order for Rails to run. Add the following to your secrets and deploy to Heroku: 
+
+```yaml
+production:
+  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+```
 
 #### ElasticSearch Setup
 ##### Local
