@@ -41,7 +41,7 @@ Heroku uses something called a Procfile to determine which server technology to 
 web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 ```
 
-Additionally, add `gem puma` to your Gemfile.
+Additionally, add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
 
 - Postgres b/c no sqlite3 for Heroku.
 - Deploy to Heroku
