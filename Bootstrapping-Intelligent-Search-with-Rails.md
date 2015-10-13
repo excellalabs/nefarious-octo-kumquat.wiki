@@ -1,12 +1,14 @@
 ### Introduction
 Search is a common problem in web development. Whether it's a personal project or work for a client or employer, searching is the de facto method for finding information in modern web applications. Therefore, knowing how to quickly get a powerful and robust search engine up and running is a way to save some time and heartache on the path to building your next big web app. Below we will discuss some general steps to get a basic application with search functionality up and running.  Rails is a very common web development framework, and as such benefits from a large open source community. We will explore some helpful open source gems. We will use the [SearchKick](https://github.com/ankane/searchkick) to programmatically improve search results for your application's users over time. In the end we will build the scaffolding for an app that learns and continually improves it's search results.
 
+> Providing a way for users to find content is a common problem developers face on a seemingly daily basis.  Whether it's a personal project or work for a client or employer, searching is the de facto method for finding information in modern web applications. The days of running resource heavy like queries against your database is behind us thanks to high performing tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [elasticsearch](https://github.com/elastic/elasticsearch) (a restful search engine which runs on top of Lucene). These tools can be seemingly complex to get up and running quickly, and knowing how to quickly get a powerful and robust search engine up and running is a way to save some time and heartache on the path to building your next big web app. Below we will discuss some general steps to get a basic application with search functionality up and running. For this example we will be using Rails and a powerful gem [SearchKick](https://github.com/ankane/searchkick) to manage our elasticsearch indexes and searches for us with extremely minimal effort. We will then utilize another great gem [SearchJoy](https://github.com/ankane/searchjoy) to programmatically improve search results for your application's users over time. Our finished product will be a scaffolded rails application that learns and continually improves it's search results, all in under 10-15 minutes!
+
 If that wasn't enough, we'll also add some search analytics to our fledgling Rails app with the [SearchJoy](https://github.com/ankane/searchjoy) gem. This gem will give us high visibility into what users are searching for low effort.
 
 
 
 ### Prerequisites
-For the purposes of this overview, we will assume that readers have PostgreSQL installed locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume Linux for local development. Some basic Ruby and Rails knowledge is expected, as we won't dive into the nitty gritty of the Rails framework.
+For the purposes of this overview, we will assume that readers have PostgreSQL [installed](https://wiki.postgresql.org/wiki/Detailed_installation_guides) locally. Heroku provides a free tier hosting service for Ruby on Rails, as well as addons with a free tier for running things like PostgreSQL and Elasticserach. Readers should sign up for a Heroku account. Additionally, we will assume Linux or OSX for local development. Some basic Ruby and Rails knowledge is expected, as we won't dive into the nitty gritty of the Rails framework.
 
 ### Setup
 
@@ -58,7 +60,9 @@ gem 'searchjoy'
 
 The first step in setting up Heroku for deployment is creating a new application in your Heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes. We'll need this application name for deploying. 
 
-Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
+Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` (`apt-get install git` on linux) in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
+
+ > We might want to just say git is a prereq
 
 Before we can add your Heroku application as a git remote, the [Heroku Toolbelt](https://toolbelt.heroku.com/) needs to be installed. After the toolbelt is installed, run `heroku git:remote -a app_name_here` in your root rails directory, replacing "app_name_here" with the name of your Heroku app.
 
@@ -84,7 +88,7 @@ In order to index objects for searching locally, Elasticsearch will need to be i
 
 #### Data for Search
 
-Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" and "What is a good programming language?".
+Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" [yes](https://www.excella.com/careers) and "What is a good programming language?".
 
 
 #### Setup Question Model
@@ -95,7 +99,7 @@ class Question < ActiveRecord::Base
   searchkick
 end
 ```
-Now that Elasticsearch is running and we've added searchkick to our application model, we can index all records for search with `rake searchkick:reindex:all`. We can quickly test that the search functionality works in our Rails console:
+Now that Elasticsearch is running (osx: `elasticsearch`, linux: `sudo /etc/init.d/elasticsearch start`) and we've added searchkick to our application model, we can index all records for search with `rake searchkick:reindex:all`. We can quickly test that the search functionality works in our Rails console:
 
 ```ruby
 rails c
@@ -106,7 +110,7 @@ Question.search('what')
 
  => #<Searchkick::Results:0x007fc55f0ab618 @klass=Question (call 'Question.connection' to establish a connection), @response={"took"=>77, "timed_out"=>false, "_shards"=>{"total"=>5, "successful"=>5, "failed"=>0}, "hits"=>{"total"=>1, "max_score"=>0.067124054, "hits"=>[{"_index"=>"questions_development_20150924124506706", "_type"=>"question", "_id"=>"1", "_score"=>0.067124054}]}}, @options={:page=>1, :per_page=>100000, :padding=>0, :load=>true, :includes=>nil, :json=>false}> 
 ```
-So what was that? Searchkick just curl'd our elasticsearch index and returned results!
+So what was that? Searchkick just curl'd our elasticsearch server and returned results!
 
 We can see our results of questions that came back below.
 ```ruby
@@ -134,8 +138,7 @@ At a minimum, your search form should contain an input and a submit button:
 Now, all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
 #### Tracking searches
-Now that we have the ability to search and view search results we can set up conversion analytics with SearchJoy. `sentence about conversions` [Search Joy](https://github.com/ankane/searchjoy) is another great tool from the same creator of SearchKick.
-SearchJoy easily allows us to track which questions are getting chosen more often. We can use this data to automatically have popular questions (questions which are chosen more often in our case) float to the top of our results page.
+Now that we have the ability to search and view search results we can set up conversion analytics with[Search Joy](https://github.com/ankane/searchjoy). This will easily allow us to track which questions are getting chosen more often. We can use this data to automatically have popular questions (questions which are chosen more often in our case) float to the top of our results page.
 
 ```ruby
 gem "searchjoy"
@@ -149,7 +152,7 @@ mount Searchjoy::Engine, at: "admin/searchjoy"
 
 Now we just need to tell searchkick to track our searches. Simply change our search query to `@results = Question.search(params[:query], track: true).results`
 
-Below is a search for `is`. I will click on the last question to initiate a conversion. Ill repeat this a few times just to convert the lower question a few times.
+Below is a search for `is`. I will click on the last question to initiate a conversion. I'll repeat this a few times just to convert the lower question a few times.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/before_results.jpg)
 
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
