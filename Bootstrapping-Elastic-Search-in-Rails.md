@@ -126,17 +126,19 @@ def results
 end
 ```
 At a minimum, your search form should contain an input and a submit button:
-```
+```ruby
+# app/views/questions/results.html.erb
+
 <%= form_tag(search_path, method: :get) do %>
   <%= text_field_tag(:query) %>
   <%= submit_tag("Search") %>
 <% end %>
 ```
 
-Now, all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
+Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
-#### Tracking searches
-Now that we have the ability to search and view search results we can set up conversion analytics with[Search Joy](https://github.com/ankane/searchjoy). This will easily allow us to track which questions are getting chosen more often. We can use this data to automatically have popular questions (questions which are chosen more often in our case) float to the top of our results page.
+#### Improving Search Results 
+Now that users can search, what if wanted our most popular search results to be ranked higher?  [SearchJoy](https://github.com/ankane/searchjoy) allows our application to automatically track which questions are being chosen more often so we can weight our search results.  This will alter our indexes in ElasticSearch and boost the most relevant results.  
 
 ```ruby
 gem "searchjoy"
