@@ -82,24 +82,24 @@ production:
 
 In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
-#### Data for Search
-`Change to insert data from rails console`
-Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" [yes](https://www.excella.com/careers) and "What is a good programming language?".
-
-
 #### Setup Question Model
 It's time for the final step in order to implement search functionality. Since the Searchkick gem is already installed in our Rails app, we can add searchkick to the Question model. This will allow Question records to be indexed and searched by Elasticsearch.
 
 ```ruby
+# app/models/question.rb
+
 class Question < ActiveRecord::Base
   searchkick
 end
 ```
-Now that Elasticsearch is running (osx: `elasticsearch`, linux: `sudo /etc/init.d/elasticsearch start`) and we've added searchkick to our application model, we can index all records for search with `rake searchkick:reindex:all`. We can quickly test that the search functionality works in our Rails console:
 
+#### Data for Search
+`Change to insert data from rails console`
+Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" [yes](https://www.excella.com/careers) and "What is a good programming language?".
+
+Now that we've added some data, we can quickly test that the search functionality works in our Rails console:
 ```ruby
-rails c
-Question.search('what')
+> Question.search('what')
 
  Question Search (93.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"dis_max":{"queries":[{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"size":100000,"from":0,"fields":[]}'
   Question Search (93.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"dis_max":{"queries":[{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"size":100000,"from":0,"fields":[]}'
@@ -110,7 +110,7 @@ So what was that? Searchkick just curl'd our elasticsearch server and returned r
 
 We can see our results of questions that came back below.
 ```ruby
-2.2.2 :002 > _.results
+> _.results
   Question Load (0.7ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" = 1
   Question Load (0.7ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" = 1
  => [#<Question id: 1, text: "What color is the sky?", slug: "what_color_is_the_sky", blurb: nil, answer: nil, created_at: "2015-09-24 16:44:47", updated_at: "2015-09-24 16:44:47">] 
@@ -119,6 +119,8 @@ We can see our results of questions that came back below.
 #### Creating views for searching
 We can quickly create a view and controller for searching the data we've set up. With a simple webform, POST search terms to a controller action in order to render results. Assuming we post under the key "query", we can execute a simple search using the "search" method on our model.
 ```ruby
+# app/controllers/questions_controller.rb
+
 def results
   @query = Question.search(params[:query])
 end
