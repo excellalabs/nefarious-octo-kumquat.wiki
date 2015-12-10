@@ -4,6 +4,7 @@ Providing a way for users to find content is a common problem developers face on
 
 ### Prerequisites
 - Download and install [Elastic Search](https://www.elastic.co/downloads/elasticsearch)
+- (Optional) Setup a [PostgreSQL database](https://www.digitalocean.com/community/tutorials/how-to-setup-ruby-on-rails-with-postgres)
 
 ### Setup
 
@@ -19,7 +20,7 @@ rails g scaffold Question text:string slug:string blurb:string, answer:string
 rake db:migrate 
 ```
 
-If running the migration gives you an error, that means your PostgreSQL database isn't set up correctly. Add the following configuration (with the associated values in your secrets.yml file) to `database.yml`.
+If running the migration gives you an error, that means your database isn't set up correctly. If you're using PostgreSQL, make sure your database is running and add the following configuration (with the associated values in your secrets.yml file) to `database.yml` in your rails application.
 
 ```
 default: &default
@@ -79,10 +80,10 @@ production:
 ### Search
 #### ElasticSearch Setup
 
-In order to index objects for searching locally, Elasticsearch will need to be installed and turned on with `brew install elasticsearch`. You can check if Elasticsearch is up and running by opening up a separate terminal window and running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
+In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 #### Data for Search
-
+`Change to insert data from rails console`
 Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" [yes](https://www.excella.com/careers) and "What is a good programming language?".
 
 
