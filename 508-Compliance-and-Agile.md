@@ -114,17 +114,17 @@ Now we're ready to make use of our new form builder.
 This allows us to make customizations in two places: the view and the form builder itself.
 
 This provides us with a few benefits:
-  - The builder will take care of the html consistancy and all the underlying 508 requirements
-  - The view, will be used to tell the builder what to build
+  - The builder will take care of the html consistency and all the underlying 508 requirements
+  - The view will be used to tell the builder what to build
 
-Take line 6 and 7 from `views/address/new.html.erb.`
+Take these two lines from `views/address/new.html.erb.`
 
 ```ruby
 <%= f.label :street %>
 <%= f.text_field :street %>
 ```
 
-This produced the street input with a label because 508 requires all inputs to have labels describing them. Let's see how we can leverage the form builder to take care of this for us.
+508 requires all inputs to have labels describing them. Now, the FormBuilder can take care of this for us.
 
 ```ruby
 # lib/forms/my_form_builder.rb
@@ -137,47 +137,15 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-This allows us to make the same form with fewer lines of code like this:
+This allows us to make the input and lan:
 
 ```ruby
-# views/address/new.html.erb
-
-<%= form_for Address.new, url: { action: "create" }, builder: CustomFormBuilder do |f| %>
-  <%= content_tag(:fieldset) do %>
-    <%= content_tag(:legend, 'Type') %>
-    <%= f.collection_radio_buttons :type, [['billing', 'Billing Address'] ,['mailing', 'Mailing Address']], :first, :last %>
-  <%= end %>
-
-  <%= f.text_field :street %>
-  <%= f.text_field :city %>
-  <%= f.text_field :state %>
-  <%= f.text_field :zip %>
-<% end %>
+<%= f.text_field :street %>
 ```
 
 ```html
-<form class="new_address" id="new_address" action="/create" accept-charset="UTF-8" method="post">
-  <input name="utf8" type="hidden" value="✓">
-  <input type="hidden" name="authenticity_token" value="xShi7mTqSj7hrJzlOQnrY2a+V4UW25gautZ7KFrU2hvhMTZx9ixbrQNB3I2Z9/HNN0dkECLByx9BBPZrOdSeug==">
-
-  <fieldset>
-    <legend>Type</legend>
-    <input type="radio" value="billing" name="address[type]" id="address_type_billing"><label for="address_type_billing">Billing Address</label>
-    <input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
-  </fieldset>
-
-  <label for="address_street">Street</label>
-  <input type="text" name="address[street]" id="address_street">
-
-  <label for="address_city">City</label>
-  <input type="text" name="address[city]" id="address_city">
-
-  <label for="address_state">State</label>
-  <input type="text" name="address[state]" id="address_state">
-
-  <label for="address_zip">Zip</label>
-  <input type="text" name="address[zip]" id="address_zip">
-</form>
+<label for="address_street">Street</label>
+<input type="text" name="address[street]" id="address_street">
 ```
 
 Now we can also consolidate the code needed to give a collection_radio_button a fieldset by adding another method to our form builder:
@@ -186,11 +154,7 @@ Now we can also consolidate the code needed to give a collection_radio_button a 
 # lib/forms/custom_form_builder.rb
 
 class CustomFormBuilder < ActionView::Helpers::FormBuilder
-  def text_field(method, options={})
-    input = label(:method)
-    input << super(method, options)
-    input
-  end
+  # ...
 
   def collection_radio_buttons(method, collection, value_method, text_method, options = {}, html_options = {})
     @template.content_tag(:fieldset) do
@@ -202,7 +166,7 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-And our new form:
+After both changes, our new form looks like this:
 
 ```ruby
 # views/address/new.html.erb
@@ -216,12 +180,12 @@ And our new form:
 <% end %>
 ```
 
-Because we have a single place we're making changes to the inputs we can easily add more customizations. Let's say for example we wanted to add inline input errors for all fields. If we were still using our original form without the input builder we might start by doing this:
+Because we have a single place we're making changes to the inputs we can easily add more customizations. Suppose we wanted to add inline input errors for all fields. With our original form, we would have to do something like this:
 
 ```ruby
 # views/address/new.html.erb
 
-<%= form_for Address.new, url: { action: "create" }, builder: CustomFormBuilder do |f| %>
+<%= form_for Address.new, url: { action: "create" } do |f| %>
   <%= content_tag(:fieldset) do %>
     <%= content_tag(:legend, 'Type') %>
     <%= f.collection_radio_buttons :type, [['billing', 'Billing Address'] ,['mailing', 'Mailing Address']], :first, :last %>
@@ -246,74 +210,26 @@ Because we have a single place we're making changes to the inputs we can easily 
 <% end %>
 ```
 
-However we've created another problem for 508. Errors also need to be associated with the input they're showing for. One of the most compatible ways to do this is to surround the input and error with the label tag like so:
+However 508 compliance requires errors to be associated with the input they're showing for. One way to make this accessible is to surround the input and error with the label tag like so:
 
 ```ruby
-# views/address/new.html.erb
-
-<%= form_for Address.new, url: { action: "create" } do |f| %>
-  <%= content_tag(:fieldset) do %>
-    <%= content_tag(:legend, 'Type') %>
-    <%= f.collection_radio_buttons :type, [['billing', 'Billing Address'] ,['mailing', 'Mailing Address']], :first, :last %>
-    <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
-  <%= end %>
-
-  <%= f.label :street do %>
-    <%= f.text_field :street %>
-    <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
-  <% end %>
-
-  <%= f.label :city do %>
-    <%= f.text_field :city %>
-    <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
-  <% end %>
-
-  <%= f.label :state do %>
-    <%= f.text_field :state %>
-    <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
-  <% end %>
-
-  <%= f.label :zip do %>
-    <%= f.text_field :zip %>
-    <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
-  <% end %>
+<%= f.label :street do %>
+  <%= f.text_field :street %>
+  <%= content_tag(:span, f.errors[:method].first) if f.errors[:method].present? %>
 <% end %>
 ```
 
 ```html
-<form class="new_address" id="new_address" action="/create" accept-charset="UTF-8" method="post" _lpchecked="1">
-  <input name="utf8" type="hidden" value="✓">
-  <input type="hidden" name="authenticity_token" value="tRSBbSviPWZf8aoDGDSgvgmdOtQgJ2XgvyqMzPTOyEkvsbUgseGMXrV2km1T8e/9voK3r0r2CcInpbWFhPbKoA==">
+# With errors 
 
-  <fieldset>
-    <legend class="legend-text">Type</legend>
-    <input type="radio" value="billing" name="address[type]" id="address_type_billing"><label for="address_type_billing">Billing Address</label>
-    <input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
-  </fieldset>
-
-  <label for="address_street">
-    <span class="label-text">Street</span>
-    <input type="text" name="address[street]" id="address_street">
-  </label>
-
-  <label for="address_city">
-    <span class="label-text">City</span>
-    <input type="text" name="address[city]" id="address_city">
-  </label>
-
-  <label for="address_state">
-    <span class="label-text">State</span>
-    <input type="text" name="address[state]" id="address_state">
-  </label>
-
-  <label for="address_zip">
-    <span class="label-text">Zip</span>
-    <input type="text" name="address[zip]" id="address_zip">
-  </label>
-</form>
+<label for="address_street">
+  <span class="label-text">Street</span>
+  <input type="text" name="address[street]" id="address_street">
+  <span>Street is required</span>
+</label>
 ```
 
-Once again, this implementation requires a lot of work and repitition, which in turn opens up a lot of opportunities for mistakes. Let's go back to our form builder and take care of this there.
+This implementation isn't very [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).  Let's go back to our FormBuilder and take care of this there.
 
 ```ruby
 # lib/forms/custom_form_builder.rb
@@ -364,9 +280,11 @@ By making a couple of changes in one place, we can go back to the clean form and
     <input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
   </fieldset>
 
+  # This input has an error
   <label for="address_street">
     <span class="label-text">Street</span>
     <input type="text" name="address[street]" id="address_street">
+    <span>Street is required</span>
   </label>
 
   <label for="address_city">
