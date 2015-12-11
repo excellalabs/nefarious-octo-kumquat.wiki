@@ -23,7 +23,8 @@ To start with, we'll create a very basic address form for our example. It consis
   <input name="utf8" type="hidden" value="✓">
   <input type="hidden" name="authenticity_token" value="VVMX2CXRHSrKSO0Tu9Wpxn/OyAtxHPy7kb5pmfqzjUpxSkNHtxcMuSilrXsbK7NoLjf7nkUGr75qbOTambPJ6w==">
 
-  <input type="radio" value="billing" name="address[type]" id="address_type_billing"><label for="address_type_billing">Billing Address</label><input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
+  <input type="radio" value="billing" name="address[type]" id="address_type_billing"><label for="address_type_billing">Billing Address</label>
+  <input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
 
   <input type="text" name="address[street]" id="address_street">
   <input type="text" name="address[city]" id="address_city">
@@ -87,8 +88,9 @@ To fix this we could do something like the following:
 </form>
 ```
 
-This is progress, but this modification has introduced some redundancy. It would be nice if we could go back to the original form setup that took care of all of these details behind the scenes.
-Luckily, we can extend the rails form builder to do just that. A good side effect of this extension is that the developer doesn't need to keep track of all the different nuances; it's all built in.
+This is progress, but this modification has introduced some redundancy. Ideally we want to use the simple form syntax from before and have rails handle accessibility.  
+
+Luckily, we can extend the rails form builder to do just that. Now developers won't need to keep track of all the different nuances; it's all built in.
 
 ### Creating the formbuilder
 
