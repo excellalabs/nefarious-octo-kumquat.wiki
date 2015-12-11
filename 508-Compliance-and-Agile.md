@@ -92,7 +92,7 @@ This is progress, but this modification has introduced some redundancy. Ideally 
 
 Luckily, we can extend the rails form builder to do just that. Now developers won't need to keep track of all the different nuances; it's all built in.
 
-### Creating the formbuilder
+### Creating the FormBuilder
 
 ```ruby
 # lib/forms/custom_builder.rb
@@ -101,59 +101,17 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-Now when we make use of our new form builder with the previous form:
+Now we're ready to make use of our new form builder.
 
 ```ruby
 # views/address/new.html.erb
 
 <%= form_for Address.new, url: { action: "create" }, builder: CustomFormBuilder do |f| %>
-  <%= content_tag(:fieldset) do %>
-    <%= content_tag(:legend, 'Type') %>
-    <%= f.collection_radio_buttons :type, [['billing', 'Billing Address'] ,['mailing', 'Mailing Address']], :first, :last %>
-  <%= end %>
-
-  <%= f.label :street %>
-  <%= f.text_field :street %>
-
-  <%= f.label :city %>
-  <%= f.text_field :city %>
-
-  <%= f.label :state %>
-  <%= f.text_field :state %>
-
-  <%= f.label :zip %>
-  <%= f.text_field :zip %>
+...
 <% end %>
 ```
 
-The form produced is identical to the previous one.
-
-```html
-<form class="new_address" id="new_address" action="/create" accept-charset="UTF-8" method="post">
-  <input name="utf8" type="hidden" value="✓">
-  <input type="hidden" name="authenticity_token" value="xShi7mTqSj7hrJzlOQnrY2a+V4UW25gautZ7KFrU2hvhMTZx9ixbrQNB3I2Z9/HNN0dkECLByx9BBPZrOdSeug==">
-
-  <fieldset>
-    <legend>Type</legend>
-    <input type="radio" value="billing" name="address[type]" id="address_type_billing"><label for="address_type_billing">Billing Address</label>
-    <input type="radio" value="mailing" name="address[type]" id="address_type_mailing"><label for="address_type_mailing">Mailing Address</label>
-  </fieldset>
-
-  <label for="address_street">Street</label>
-  <input type="text" name="address[street]" id="address_street">
-
-  <label for="address_city">City</label>
-  <input type="text" name="address[city]" id="address_city">
-
-  <label for="address_state">State</label>
-  <input type="text" name="address[state]" id="address_state">
-
-  <label for="address_zip">Zip</label>
-  <input type="text" name="address[zip]" id="address_zip">
-</form>
-```
-
-The difference is that we can now make customizations in two places. In the view and in the form builder itself.
+This allows us to make customizations in two places: the view and the form builder itself.
 
 This provides us with a few benefits:
   - The builder will take care of the html consistancy and all the underlying 508 requirements
