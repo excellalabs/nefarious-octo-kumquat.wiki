@@ -1,22 +1,10 @@
 # 508 Compliance and Agile
 
-### Education
-
-The first step in creating an application that is 508 compliant is understanding what makes a truly 508 compliant website. Too often software development teams are only superficially aware of the requirements for 508 compliance and as a result, only recognize and address problems of a relatively narrow scope. Examples could include adjusting the hue of a field label to maintain contrast ratios or adding alt text to images. To remedy this surface level 508 understanding, teams are encouraged to dedicate at least one resource to taking a deeper dive into 508 compliance. Ideally, this resource would become a certified 508 tester, but the process of acquiring more in depth 508 knowledge in general is useful to the team as a whole. An appreciation and understanding of the details of 508 somewhat counter-intuitively allows the team to view the 508 compliance of the application in a larger context. Once teams are seeing 508 compliance at the application level instead of on a page by page basis, there should be a natural evolution to the way code is written.
-
-### Consistency and Reusability
-
-A hallmark of an application that consistently maintains 508 compliance is the creation and maintenance of a code library where all of the components are already 508 compliant. This library should include common form patterns, screen elements like headers and footers, and common CSS stylesheets. A highly recommended extension of this code library is a style guide. This style guide serves as a place to display things like color palettes, inputs, backgrounds and all of the other common pieces of code that can be used within an application. The major advantage that results from devoting time to the establishment and cultivation of this compliant code library is that developers can use them throughout the application with a high degree of certainty that they aren't introducing any new compliance issues. The code library, properly implemented, can also provide a central place to make changes which then propogate throughout the application.
-
-### Foundation, not Patchwork
-
-By applying progressive enhancement with a focus on 508 compliance, teams can make sure that compliance is baked into the application at the most basic levels. In this context, progressive enhancement means beginning with HTML, moving on to mixing in CSS, and then finally utilizing Javascript to drive interactions with the application. Building the application in this way helps decrease the severity of two of the most difficult 508 requirements; that the site must be functional with CSS and Javascript turned off.
+Many agile teams treat 508 compliance as an afterthought.  Teams typically build the product then retrofit it to be 508 compliant. If we want to build a modern website with accessibility in mind from day one, we need a better strategy.  In general, we'd like to provide developers with tools that are 508 compliant from the beginning.  But each form has its own set of unique accessibility constraints. By leveraging Rails' unique templating library, we can build reusable components that have accessibility baked-in.  In this post we'll show you how to use custom [FormBuilders](http://api.rubyonrails.org/classes/ActionView/Helpers/FormBuilder.html) to generate reusable 508 compliant form elements.  
 
 ### Technical
 
-In the following sections, we're going to use a very basic address form to implement and give examples of the things that have been discussed above. This form will consist of a handful of inputs and a set of radio buttons to denote the type of address. Most programming languages include html templating libraries and helpers. In this example, we'll be using Rails, and their baked in [FormBuilder](http://api.rubyonrails.org/classes/ActionView/Helpers/FormBuilder.html). By extending the FormBuilder and customizing the templating helpers it is possible to have consistency and allow developers to easily enhance and make changes to the html across an entire application.
-
-To start with, this will be our very basic Address Form. We'll be showing both the Rails Form Builder ERB and the html that gets produced once that code is executed.
+To start with, we'll create a very basic address form for our example. It consists of a handful of inputs and a set of radio buttons to denote the type of address.  We'll be showing both the Rails Form Builder ERB and the html that gets produced once that code is executed.  
 
 ```ruby
 # views/address/new.html.erb
