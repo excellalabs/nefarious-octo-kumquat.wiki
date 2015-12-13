@@ -94,8 +94,14 @@ end
 ```
 
 #### Data for Search
-`Change to insert data from rails console`
-Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. Navigate to the questions view created by the rails scaffolding `localhost:3000/questions`. Create a few questions to search. In our example we created "Is Excella hiring?" [yes](https://www.excella.com/careers) and "What is a good programming language?".
+
+Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your rails app. Then create the following questions:
+
+```ruby
+> Question.create(text: "Is Excella hiring?", answer: "Yes")
+> Question.create(text: "What is a good programming language?", answer: "Ruby")
+> Question.create(text: "Is the food at Excella good?", answer: "Yes")
+```
 
 Now that we've added some data, we can quickly test that the search functionality works in our Rails console:
 ```ruby
