@@ -52,31 +52,7 @@ Add the following gems to your Gemfile, then run `bundle install`.
 gem 'searchkick'
 gem 'searchjoy'
 ```
-#### Heroku Setup
 
-The first step in setting up Heroku for deployment is creating a new application in your Heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes. We'll need this application name for deploying. 
-
-Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` (`apt-get install git` on linux) in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
-
- > We might want to just say git is a prereq
-
-Before we can add your Heroku application as a git remote, the [Heroku Toolbelt](https://toolbelt.heroku.com/) needs to be installed. After the toolbelt is installed, run `heroku git:remote -a app_name_here` in your root rails directory, replacing "app_name_here" with the name of your Heroku app.
-
-Heroku uses something called a Procfile to determine which server technology to deploy along with your rails app. Create a file with the name `Procfile` with the following contents: 
-```ruby
-web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
-```
-
-Now add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
-
-At this point we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
-
-Heroku will provide you with a secret token by default, but you'll need to reference that in `secrets.yml` in order for Rails to run. Add the following to your secrets and deploy to Heroku: 
-
-```yaml
-production:
-  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
-```
 ### Search
 #### ElasticSearch Setup
 
@@ -156,7 +132,10 @@ rake db:migrate
 mount Searchjoy::Engine, at: "admin/searchjoy"
 ```
 
-Now we just need to tell searchkick to track our searches. Simply change our search query to `@results = Question.search(params[:query], track: true).results`
+Now we just need to tell searchkick to track our searches. Simply change our search query to 
+```ruby
+@results = Question.search(params[:query], track: true).results
+```
 
 Below is a search for `is`. I will click on the last question to initiate a conversion. I'll repeat this a few times just to convert the lower question a few times.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/before_results.jpg)
@@ -164,6 +143,32 @@ Below is a search for `is`. I will click on the last question to initiate a conv
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
+
+#### Heroku Setup
+
+The first step in setting up Heroku for deployment is creating a new application in your Heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes. We'll need this application name for deploying. 
+
+Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` (`apt-get install git` on linux) in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
+
+ > We might want to just say git is a prereq
+
+Before we can add your Heroku application as a git remote, the [Heroku Toolbelt](https://toolbelt.heroku.com/) needs to be installed. After the toolbelt is installed, run `heroku git:remote -a app_name_here` in your root rails directory, replacing "app_name_here" with the name of your Heroku app.
+
+Heroku uses something called a Procfile to determine which server technology to deploy along with your rails app. Create a file with the name `Procfile` with the following contents: 
+```ruby
+web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
+```
+
+Now add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
+
+At this point we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
+
+Heroku will provide you with a secret token by default, but you'll need to reference that in `secrets.yml` in order for Rails to run. Add the following to your secrets and deploy to Heroku: 
+
+```yaml
+production:
+  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+```
 #### Search on Heroku
 
 Lets push what we have so far to heroku with `git push heroku master`. Now lets add our heroku elasticsearch addon and set the proper environment variables.
