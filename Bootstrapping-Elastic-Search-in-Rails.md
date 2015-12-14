@@ -71,7 +71,7 @@ end
 
 #### Data for Search
 
-Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your rails app. Then create the following questions:
+Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
 
 ```ruby
 > Question.create(text: "Is Excella hiring?", answer: "Yes")
@@ -81,21 +81,20 @@ Now that we've set up the Elasticsearch server locally and created the database 
 
 Now that we've added some data, we can quickly test that the search functionality works in our Rails console:
 ```ruby
-> Question.search('what')
+> Question.search('good')
 
- Question Search (93.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"dis_max":{"queries":[{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"size":100000,"from":0,"fields":[]}'
-  Question Search (93.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"dis_max":{"queries":[{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"what","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"size":100000,"from":0,"fields":[]}'
-
- => #<Searchkick::Results:0x007fc55f0ab618 @klass=Question (call 'Question.connection' to establish a connection), @response={"took"=>77, "timed_out"=>false, "_shards"=>{"total"=>5, "successful"=>5, "failed"=>0}, "hits"=>{"total"=>1, "max_score"=>0.067124054, "hits"=>[{"_index"=>"questions_development_20150924124506706", "_type"=>"question", "_id"=>"1", "_score"=>0.067124054}]}}, @options={:page=>1, :per_page=>100000, :padding=>0, :load=>true, :includes=>nil, :json=>false}> 
+  Question Search (16.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"bool":{"must":{"dis_max":{"queries":[{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"should":{"nested":{"path":"conversions","score_mode":"total","query":{"function_score":{"boost_mode":"replace","query":{"match":{"query":"good"}},"field_value_factor":{"field":"count"}}}}}}},"size":100000,"from":0,"fields":[]}'
+  Question Search (16.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"bool":{"must":{"dis_max":{"queries":[{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"should":{"nested":{"path":"conversions","score_mode":"total","query":{"function_score":{"boost_mode":"replace","query":{"match":{"query":"good"}},"field_value_factor":{"field":"count"}}}}}}},"size":100000,"from":0,"fields":[]}'
+ => #<Searchkick::Results:0x000000026897d0 @klass=Question(id: integer, text: string, slug: string, blurb: string, answer: string, created_at: datetime, updated_at: datetime), @response={"took"=>13, "timed_out"=>false, "_shards"=>{"total"=>5, "successful"=>5, "failed"=>0}, "hits"=>{"total"=>2, "max_score"=>0.03191028, "hits"=>[{"_index"=>"questions_development_20151011160326849", "_type"=>"question", "_id"=>"4", "_score"=>0.03191028}, {"_index"=>"questions_development_20151011160326849", "_type"=>"question", "_id"=>"5", "_score"=>0.03191028}]}}, @options={:page=>1, :per_page=>100000, :padding=>0, :load=>true, :includes=>nil, :json=>false}> 
 ```
 So what was that? Searchkick just curl'd our elasticsearch server and returned results!
 
 We can see our results of questions that came back below.
 ```ruby
 > _.results
-  Question Load (0.7ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" = 1
-  Question Load (0.7ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" = 1
- => [#<Question id: 1, text: "What color is the sky?", slug: "what_color_is_the_sky", blurb: nil, answer: nil, created_at: "2015-09-24 16:44:47", updated_at: "2015-09-24 16:44:47">] 
+  Question Load (0.8ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" IN (4, 5)
+  Question Load (0.8ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" IN (4, 5)
+ => [#<Question id: 4, text: "What is a good programming language?", slug: nil, blurb: nil, answer: "Ruby", created_at: "2015-12-14 01:01:25", updated_at: "2015-12-14 01:01:25">, #<Question id: 5, text: "Is the food at Excella good?", slug: nil, blurb: nil, answer: "Yes", created_at: "2015-12-14 01:01:32", updated_at: "2015-12-14 01:01:32">] 
 ```
 
 #### Creating views for searching
