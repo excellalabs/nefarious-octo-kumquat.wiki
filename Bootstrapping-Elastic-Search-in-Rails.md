@@ -100,7 +100,10 @@ We can see our results of questions that came back below.
 #### Creating views for searching
 We can quickly create a view and controller for searching the data we've set up. With a simple webform, POST search terms to a controller action in order to render results. Assuming we post under the key "query", we can execute a simple search using the "search" method on our model.
 ```ruby
-# app/controllers/questions_controller.rb
+# app/controllers/search_controller.rb
+
+def index
+end
 
 def results
   @query = Question.search(params[:query])
@@ -108,7 +111,7 @@ end
 ```
 At a minimum, your search form should contain an input and a submit button:
 ```ruby
-# app/views/questions/results.html.erb
+# app/views/search/index.html.erb
 
 <%= form_tag(search_path, method: :get) do %>
   <%= text_field_tag(:query) %>
