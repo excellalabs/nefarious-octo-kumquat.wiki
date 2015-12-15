@@ -162,46 +162,32 @@ Now I we can `rake searchkick:reindex:all` and search for is again. Our results 
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
 
 
-#### Heroku Setup
-
-The first step in setting up Heroku for deployment is creating a new application in your Heroku account. Click the "+" sign on your Heroku dashboard and name your application something unique and choose your deployment region. Any region will work for our purposes. We'll need this application name for deploying. 
-
-Heroku relies on Git for deploying applications. In order to deploy our app, we're going to have to create a git repository on our local machine. In order to accomplish this, make sure git is installed. Assuming homebrew is installed, this is as simple as running `brew install git` (`apt-get install git` on linux) in your local environment. Next, initialize a new repository by running `git init` in the root directory of your rails application. In order to run the deployment command, we'll need to add the Heroku account we created as a git remote (a reference to the copy of the application running on Heroku).
-
- > We might want to just say git is a prereq
-
-Before we can add your Heroku application as a git remote, the [Heroku Toolbelt](https://toolbelt.heroku.com/) needs to be installed. After the toolbelt is installed, run `heroku git:remote -a app_name_here` in your root rails directory, replacing "app_name_here" with the name of your Heroku app.
-
-Heroku uses something called a Procfile to determine which server technology to deploy along with your rails app. Create a file with the name `Procfile` with the following contents: 
-```ruby
-web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
-```
-
-Now add `gem puma` to your Gemfile. [Read more](https://devcenter.heroku.com/articles/getting-started-with-rails4#procfile) about Heroku's procfile configuration scheme.
-
-At this point we can deploy to Heroku with `git push heroku master`. Heroku will automatically provision PostgreSQL in production if your `database.yml` file is set up correctly. However, you still need to migrate your production database. You can accomplish this by running `heroku run rake db:migrate` in your root rails project directory.
-
-Heroku will provide you with a secret token by default, but you'll need to reference that in `secrets.yml` in order for Rails to run. Add the following to your secrets and deploy to Heroku: 
-
-```yaml
-production:
-  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
-```
 #### Search on Heroku
 
-Lets push what we have so far to heroku with `git push heroku master`. Now lets add our heroku elasticsearch addon and set the proper environment variables.
+Great work!
+
+If you want to provide users access to this search functionality over the internet, you'll need to deploy your application to a production web server. Heroku provides a popular platform for quick and simple app deployments. Deploying to Heroku can be a quick way to test out this search functionality in a production environment. 
+
+Heroku provides an in-depth guide on setting Rails up for Heroku deployments. You can find that [here](https://devcenter.heroku.com/articles/getting-started-with-rails4).
+
+Once the application has been pushed up to Heroku and deployed, go ahead and add the Heroku Elasticsearch addon and set the proper environment variables. You can type these commands in your app directory, assuming the Heroku toolbelt is already installed.
 ```ruby
 heroku addons:add searchbox:starter
 heroku config:add ELASTICSEARCH_URL=`heroku config:get SEARCHBOX_URL`
 ```
+
 Before we execute a search in our production app, we must index all the questions in production. Assuming we have already migrated our database and added some test data to the questions table, lets run the reindex command on our Question model.
 ```
 heroku run rake searchkick:reindex CLASS=Question
 ```
 
-#### Deploying to heroku with a nightly cron job to reindex
+For more details, reference the [Searchkick readme](https://github.com/ankane/searchkick#deployment).
 
-In order for our search results to improve based on user searches and conversions, we need to continually reindex our data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and it's users. To install the scheduler, run: 
+#### TIP: Nightly cron job to reindex
+
+In order for our search results to continually improve, it is good practice to frequently reindex search data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and it's users. 
+
+To install the scheduler, run: 
 ```
 heroku addons:create scheduler:standard
 ```
@@ -210,7 +196,3 @@ Open the scheduler application:
 heroku addons:open scheduler
 ```
 Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). Given a reindex command with more complexity, Heroku users can define custom Rake tasks in their rails applications and use the scheduler to execute them.
-
-### Wrap-up
-
-Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via Searchjoy to provide insight into what users are searching.
