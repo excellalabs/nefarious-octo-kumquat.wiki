@@ -49,6 +49,8 @@ production:
 Add the following gems to your Gemfile, then run `bundle install`. 
 
 ```ruby
+# Gemfile
+
 gem 'searchkick'
 gem 'searchjoy'
 ```
@@ -110,7 +112,7 @@ def results
 end
 ```
 At a minimum, your search form should contain an input and a submit button:
-```ruby
+```html+erb
 # app/views/search/index.html.erb
 
 <%= form_tag(search_path, method: :get) do %>
@@ -122,20 +124,32 @@ At a minimum, your search form should contain an input and a submit button:
 Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
 #### Improving Search Results 
-Now that users can search, what if wanted our most popular search results to be ranked higher?  [SearchJoy](https://github.com/ankane/searchjoy) allows our application to automatically track which questions are being chosen more often so we can weight our search results.  This will alter our indexes in ElasticSearch and boost the most relevant results.  
+Now that users can search, what if wanted our most popular search results to be ranked higher?  [Searchjoy](https://github.com/ankane/searchjoy) allows our application to automatically track which questions are being chosen more often so we can weight our search results.  This will alter our indexes in ElasticSearch and boost the most relevant results.  
 
+First, add the Searchjoy gem to your Gemfile
 ```ruby
+# Gemfile
+
 gem "searchjoy"
+```
+
+Then, run two rake commands to create a migration in order to store search results.
+```ruby
 rails generate searchjoy:install
 rake db:migrate
+```
 
-# mount the engine
-# routes.rb
+Next just mount the Searchjoy engine in your routes in order to view the dashboard.
+```ruby
+# config/routes.rb
+
 mount Searchjoy::Engine, at: "admin/searchjoy"
 ```
 
-Now we just need to tell searchkick to track our searches. Simply change our search query to 
+Now we just need to tell Searchkick to track our searches. Simply change our search query to:
 ```ruby
+# app/controllers/search_controller.rb
+
 @results = Question.search(params[:query], track: true).results
 ```
 
@@ -197,4 +211,4 @@ Click "Add a new job", and enter the reindex command above (`heroku run rake sea
 
 ### Wrap-up
 
-Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via SearchJoy to provide insight into what users are searching.
+Now your rails application can provide users with search provided by Elasticsearch & Searchkick, continually improve itself with a nightly cron job, and provide the administrator with search analytics via Searchjoy to provide insight into what users are searching.
