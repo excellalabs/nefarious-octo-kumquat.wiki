@@ -23,6 +23,8 @@ rake db:migrate
 If running the migration gives you an error, that means your database isn't set up correctly. If you're using PostgreSQL, make sure your database is running and add the following configuration (with the associated values in your secrets.yml file) to `database.yml` in your rails application.
 
 ```
+# config/database.yml
+
 default: &default
   adapter: postgresql
   encoding: unicode
