@@ -127,8 +127,16 @@ At a minimum, your search form should contain an input and a submit button:
 
 Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
+```html+erb
+<% @query.results.each do |result| %>
+  <div class='result-item'>
+    <%= link_to("#{result.text}", question_path(result.id), {data: {search_id:"#{@query.search.id}"}}) %>
+  </div>
+<% end %>
+```
+
 #### Improving Search Results 
-Now that users can search, what if wanted our most popular search results to be ranked higher?  [Searchjoy](https://github.com/ankane/searchjoy) allows our application to automatically track which questions are being chosen more often so we can weight our search results.  This will alter our indexes in ElasticSearch and boost the most relevant results.  
+Now that users can search, what if wanted our most popular search results to be ranked higher?  [Searchjoy](https://github.com/ankane/searchjoy) allows our application to automatically track which questions are being based off of different searches so we can use this data to influence our search results. This will alter our indexes in ElasticSearch and boost the most relevant results.  
 
 First, add the Searchjoy gem to your Gemfile
 ```ruby
@@ -157,11 +165,33 @@ Now we just need to tell Searchkick to track our searches. Simply change our sea
 @results = Question.search(params[:query], track: true).results
 ```
 
+Now we need to update our `Question` model to use this new data. The code below is a quick way to update the information that searchkick uses to index our Question objects and map search terms with the number of times a Question has been clicked on when searching for a specific term.
+```ruby
+# app/models/question.rb
+
+class Question < ActiveRecord::Base
+  searchkick conversions: "conversions"
+
+  def search_data
+    attributes.merge( conversions: map_conversions)
+  end
+
+  # {"ice cream" => 234, "chocolate" => 67, "cream" => 2}
+  # https://github.com/ankane/searchkick#keep-getting-better
+  def map_conversions
+    results = Searchjoy::Search.where(convertable_id: id)
+    results.each_with_object(Hash.new(0)) { |element, result| result[element.query] += 1 }
+  end
+end
+
+```
+
+
 Below is a search for `is`. I will click on the last question to initiate a conversion. I'll repeat this a few times just to convert the lower question a few times.
-![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/before_results.jpg)
+![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/new_search_before.jpg)
 
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
-![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/after_results.jpg)
+![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/new_search_after.png)
 
 
 #### Search on Heroku
