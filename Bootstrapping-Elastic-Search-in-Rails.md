@@ -1,5 +1,5 @@
 ### Introduction
-Providing a way for users to find content is a common problem developers face on a seemingly daily basis. Many modern websites take advantage of open source tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [elasticsearch](https://github.com/elastic/elasticsearch) to add powerful search capabilities to their sites.  However, integrating these tools with frameworks like Rails is hard.  SearchKick provides a simpler way to setup and take advantage of all the robustness that ElasticSearch has to offer.
+Providing a way for users to find content is a common problem developers face on a seemingly daily basis. Many modern websites take advantage of open source tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [Elasticsearch](https://github.com/elastic/elasticsearch) to add powerful search capabilities to their sites.  However, integrating these tools with frameworks like Rails is hard.  SearchKick provides a simpler way to setup and take advantage of all the robustness that ElasticSearch has to offer.
 
 
 ### Prerequisites
