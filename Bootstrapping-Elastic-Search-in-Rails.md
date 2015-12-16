@@ -125,7 +125,7 @@ If you want to display search results in a view, you can access them in a templa
 
 <% @query.results.each do |result| %>
   <div class='result-item'>
-    <%= link_to("#{result.text}", question_path(result.id), {data: {search_id:"#{@query.search.id}"}}) %>
+    <%= link_to("#{result.text}", question_path(result.id)) %>
   </div>
 <% end %>
 ```
