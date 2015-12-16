@@ -128,6 +128,8 @@ At a minimum, your search form should contain an input and a submit button:
 Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
 
 ```html+erb
+# app/views/search/results.html.erb
+
 <% @query.results.each do |result| %>
   <div class='result-item'>
     <%= link_to("#{result.text}", question_path(result.id), {data: {search_id:"#{@query.search.id}"}}) %>
