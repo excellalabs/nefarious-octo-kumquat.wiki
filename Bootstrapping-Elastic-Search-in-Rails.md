@@ -83,7 +83,13 @@ Now that our Question model knows how to interact with searchkick, it's time to 
 > Question.create(text: "Is the food at Excella good?", answer: "Yes")
 ```
 
-Now that we've added some data, we can quickly test that the search functionality works in our Rails console:
+Now that we've added some data, we can tell searchkick to index our newly created Question objects.
+
+```ruby
+> Question.reindex
+```
+
+Now that we have an index for our questions, we can quickly test that the search functionality works in our Rails console:
 ```ruby
 > Question.search('good')
 
