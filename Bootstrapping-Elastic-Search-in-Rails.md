@@ -60,10 +60,10 @@ gem 'searchjoy'
 ### Search
 #### ElasticSearch Setup
 
-In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
+In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can test this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 #### Setup Question Model
-It's time for the final step in order to implement search functionality. Since the Searchkick gem is already installed in our Rails app, we can add searchkick to the Question model. This will allow Question records to be indexed and searched by Elasticsearch.
+Now that we have searchkick up and running its time to tell our `Question` model to use searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
 
 ```ruby
 # app/models/question.rb
@@ -74,10 +74,10 @@ end
 ```
 
 #### Data for Search
-
-Now that we've set up the Elasticsearch server locally and created the database tables, it's time to create some data that we can use to search with Elasticsearch. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
+Now that our Question model knows how to interact with searchkick, it's time to create some data that we can use for searching. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
 
 ```ruby
+# Rails Console
 > Question.create(text: "Is Excella hiring?", answer: "Yes")
 > Question.create(text: "What is a good programming language?", answer: "Ruby")
 > Question.create(text: "Is the food at Excella good?", answer: "Yes")
@@ -102,7 +102,9 @@ We can see our results of questions that came back below.
 ```
 
 #### Creating views for searching
-We can quickly create a view and controller for searching the data we've set up. With a simple webform, POST search terms to a controller action in order to render results. Assuming we post under the key "query", we can execute a simple search using the "search" method on our model.
+
+We can quickly create a view and controller for searching the data we've set up. With a simple form, we will issue a GET request with our search terms to a controller action in order to render results. Assuming we query with the key "query", we can execute a simple search using the "search" method on our model.
+
 ```ruby
 # app/controllers/search_controller.rb
 
