@@ -156,7 +156,7 @@ For more details, reference the [Searchkick readme](https://github.com/ankane/se
 
 #### TIP: Nightly cron job to reindex
 
-In order for our search results to continually improve, it is good practice to frequently reindex search data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and it's users. 
+In order for our search results to continually improve, it is good practice to frequently reindex search data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and its users. 
 
 To install the scheduler, run: 
 ```
