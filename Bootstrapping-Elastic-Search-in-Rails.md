@@ -166,4 +166,4 @@ Open the scheduler application:
 ```
 heroku addons:open scheduler
 ```
-Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). Given a reindex command with more complexity, Heroku users can define custom Rake tasks in their rails applications and use the scheduler to execute them.
+Click "Add a new job", and enter the reindex command above (`heroku run rake searchkick:reindex CLASS=Question`) with an interval of "Daily" to run at midnight (00:00 UTC). If your reindex command is more complex, you can define custom Rake tasks in your application and use the scheduler to execute them.
