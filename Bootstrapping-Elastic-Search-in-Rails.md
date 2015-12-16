@@ -54,7 +54,6 @@ Add the following gems to your Gemfile, then run `bundle install`.
 # Gemfile
 
 gem 'searchkick'
-gem 'searchjoy'
 ```
 
 ### Search
