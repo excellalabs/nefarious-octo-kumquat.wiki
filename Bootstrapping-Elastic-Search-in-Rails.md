@@ -147,13 +147,6 @@ rails generate searchjoy:install
 rake db:migrate
 ```
 
-Next just mount the Searchjoy engine in your routes in order to view the dashboard.
-```ruby
-# config/routes.rb
-
-mount Searchjoy::Engine, at: "admin/searchjoy"
-```
-
 Now we just need to tell Searchkick to track our searches. Simply change our search query to:
 ```ruby
 # app/controllers/search_controller.rb
