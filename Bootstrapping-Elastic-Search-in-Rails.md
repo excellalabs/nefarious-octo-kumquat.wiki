@@ -154,7 +154,7 @@ Now we just need to tell Searchkick to track our searches. Simply change our sea
 @results = Question.search(params[:query], track: true).results
 ```
 
-Now we need to update our `Question` model to use this new data. The code below is a quick way to update the information that searchkick uses to index our Question objects and map search terms with the number of times a Question has been clicked on when searching for a specific term.
+Lets update our `Question` model to use this new data. The code below is a quick way to update the information that searchkick uses to index our Question objects and map search terms with the number of times a Question has been clicked on when searching for a specific term.
 ```ruby
 # app/models/question.rb
 
