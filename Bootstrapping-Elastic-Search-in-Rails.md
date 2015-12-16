@@ -141,7 +141,7 @@ First, add the Searchjoy gem to your Gemfile
 gem "searchjoy"
 ```
 
-Then, run two rake commands to create a migration in order to store search results.
+Then, run two rake commands to create and run a migration in order to store search results.
 ```ruby
 rails generate searchjoy:install
 rake db:migrate
