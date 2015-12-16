@@ -107,28 +107,16 @@ We can see our results of questions that came back below.
  => [#<Question id: 4, text: "What is a good programming language?", slug: nil, blurb: nil, answer: "Ruby", created_at: "2015-12-14 01:01:25", updated_at: "2015-12-14 01:01:25">, #<Question id: 5, text: "Is the food at Excella good?", slug: nil, blurb: nil, answer: "Yes", created_at: "2015-12-14 01:01:32", updated_at: "2015-12-14 01:01:32">] 
 ```
 
-#### Creating views for searching
+#### Using Searchkick in your application
 
-We can quickly create a view and controller for searching the data we've set up. With a simple form, we will issue a GET request with our search terms to a controller action in order to render results. Assuming we query with the key "query", we can execute a simple search using the "search" method on our model.
+We can quickly create a view and controller for searching the data we've set up. Below you will find an example of a controller action that utilizes the search method to render the results in a view.  
 
 ```ruby
 # app/controllers/search_controller.rb
 
-def index
-end
-
 def results
   @query = Question.search(params[:query])
 end
-```
-At a minimum, your search form should contain an input and a submit button:
-```html+erb
-# app/views/search/index.html.erb
-
-<%= form_tag(search_path, method: :get) do %>
-  <%= text_field_tag(:query) %>
-  <%= submit_tag("Search") %>
-<% end %>
 ```
 
 Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
