@@ -133,7 +133,7 @@ If you want to display search results in a view, you can access them in a templa
 
 If you are interested in learning more about how this works, check out the [github repository](https://github.com/excellalabs/nefarious-octo-kumquat) for this application. 
 #### Improving Search Results 
-Now that users can search, what if wanted our most popular search results to be ranked higher?  [Searchjoy](https://github.com/ankane/searchjoy) allows our application to automatically keep track of which results are being selected with each search so we can use this data to influence our search results. This will alter our indexes in ElasticSearch and boost the most relevant results.  
+Now that users can search, what if wanted our most popular search results to be ranked higher?  [Searchjoy](https://github.com/ankane/searchjoy) allows our application to automatically keep track of which results are being selected with each search so we can use this data to improve our search results. This will alter our indexes in ElasticSearch and boost the most relevant results.  
 
 First, add the Searchjoy gem to your Gemfile
 ```ruby
