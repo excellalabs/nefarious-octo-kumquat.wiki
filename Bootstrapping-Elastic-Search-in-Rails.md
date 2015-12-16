@@ -119,7 +119,7 @@ def results
 end
 ```
 
-Now all that's required is a template to enumerate results from the query executed above. To access results from the query object, use `@query.results`.
+To access results in a template use `@query.results`.
 
 ```html+erb
 # app/views/search/results.html.erb
