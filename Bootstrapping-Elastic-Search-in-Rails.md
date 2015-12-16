@@ -154,6 +154,25 @@ Now we just need to tell Searchkick to track our searches. Simply change our sea
 @results = Question.search(params[:query], track: true).results
 ```
 
+There is one last step we need to take care of to convert our searches when a user selects a result to view the question. 
+This snippet is just a quick way to demonstrate how you can query Searchjoy and convert a search 
+```ruby
+ # app/controllers/questions_controller.rb
+
+ before_action :convert_search, only: :show
+
+  def show
+    @question = Question.find(params['id'])
+  end
+
+  def convert_search
+    return if request.referer.blank?
+    referer = CGI::parse(request.referer)['query'][0]
+    query_to_convert = Searchjoy::Search.where(normalized_query: referer).last
+    query_to_convert.convert(@question) unless query_to_convert.nil?
+  end
+```
+
 Lets update our `Question` model to use this new data. The code below is a quick way to update the information that searchkick uses to index our Question objects and map search terms with the number of times a Question has been clicked on when searching for a specific term.
 ```ruby
 # app/models/question.rb
