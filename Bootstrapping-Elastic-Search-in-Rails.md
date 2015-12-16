@@ -119,7 +119,7 @@ def results
 end
 ```
 
-To access results in a template use `@query.results`.
+If you want to display search results in a view, you can access them in a template using `@query.results`.
 
 ```html+erb
 # app/views/search/results.html.erb
