@@ -12,7 +12,7 @@ Since our goal is to quickly bootstrap this application, let's get started with 
  
 #### Local Setup
 
-The following commands set up your rails folder structure, creates a question migration, and runs the migration to set up the question table in your database.
+The following commands set up your rails folder structure, creates a Question model and it's associated migration, and runs the migration in your database.
 
 ```ruby
 rails new search_app 
