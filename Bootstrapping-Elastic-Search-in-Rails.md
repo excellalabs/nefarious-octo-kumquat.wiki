@@ -188,7 +188,7 @@ end
 
 
 Below is a search for `is`. I will click on the last question to initiate a conversion. I'll repeat this a few times just to convert the lower question a few times.
-![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/new_search_before.jpg)
+![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/new_search.png)
 
 Now I we can `rake searchkick:reindex:all` and search for is again. Our results have now changed. The question with the higher conversion rate is now at the top of our results.
 ![search-results-before](https://github.com/excellalabs/nefarious-octo-kumquat/blob/master/new_search_after.png)
