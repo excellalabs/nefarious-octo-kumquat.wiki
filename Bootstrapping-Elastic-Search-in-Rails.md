@@ -89,7 +89,7 @@ Now that we've added some data, we can tell searchkick to index our newly create
 > Question.reindex
 ```
 
-Now that we have an index for our questions, we can quickly test that the search functionality works in our Rails console:
+Once that we have an index for our questions, we can quickly test that the search functionality works in our Rails console:
 ```ruby
 > Question.search('good')
 
