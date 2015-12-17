@@ -62,7 +62,7 @@ gem 'searchkick'
 In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can test this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 #### Setup Question Model
-Now that we have Searchkick and Elasticsearch installed its time to tell our `Question` model to use Searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
+With Searchkick and Elasticsearch installed its time to tell our `Question` model to use Searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
 
 ```ruby
 # app/models/question.rb
