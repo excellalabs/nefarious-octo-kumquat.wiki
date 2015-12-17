@@ -33,12 +33,12 @@ To start with, we'll create a very basic address form for our example. It consis
 </form>
 ```
 
-This is a functional bare bones form, however, from a 508 perspective there are a number of things wrong here.
+This code creates a functional bare bones form. However, from a 508 perspective there are a number of things wrong here.
   - All the inputs need labels
   - Associated radio buttons require fieldsets
   - Corresponding name/description for the related radio buttons should go in the legend
 
-To fix this we could do something like the following:
+To address those shortcomings we could do something like the following:
 
 ```ruby
 # views/address/new.html.erb
@@ -88,11 +88,13 @@ To fix this we could do something like the following:
 </form>
 ```
 
-This is progress, but this modification has introduced some redundancy. Ideally we want to use the simple form syntax from before and have rails handle accessibility.  
+We've made progress, but these modifications have introduced redundancy. Ideally we want to use the simple form syntax from before and have rails handle accessibility.  
 
 Luckily, we can extend the rails form builder to do just that. Now developers won't need to keep track of all the different nuances; it's all built in.
 
 ### Creating the FormBuilder
+
+First we create the skeleton FormBuilder so that we can begin to make use of it.
 
 ```ruby
 # lib/forms/custom_builder.rb
@@ -101,7 +103,7 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-Now we're ready to make use of our new form builder.
+Now we're ready to include it in our form.
 
 ```ruby
 # views/address/new.html.erb
@@ -113,7 +115,7 @@ Now we're ready to make use of our new form builder.
 
 This allows us to make customizations in two places: the view and the form builder itself.
 
-This provides us with a few benefits:
+The separation provides us with a few benefits:
   - The builder will take care of the html consistency and all the underlying 508 requirements
   - The view will be used to tell the builder what to build
 
@@ -137,7 +139,7 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-This allows us to make the input and lan:
+This allows us to make the input and label:
 
 ```ruby
 <%= f.text_field :street %>
@@ -148,7 +150,7 @@ This allows us to make the input and lan:
 <input type="text" name="address[street]" id="address_street">
 ```
 
-Now we can also consolidate the code needed to give a collection_radio_button a fieldset by adding another method to our form builder:
+We can also consolidate the code needed to give a collection_radio_button a fieldset by adding another method to our form builder:
 
 ```ruby
 # lib/forms/custom_form_builder.rb
@@ -229,7 +231,7 @@ However 508 compliance requires errors to be associated with the input they're s
 </label>
 ```
 
-This implementation isn't very [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).  Let's go back to our FormBuilder and take care of this there.
+This implementation isn't very [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).  Let's go back to our FormBuilder and DRY up the code.
 
 ```ruby
 # lib/forms/custom_form_builder.rb
@@ -255,7 +257,7 @@ class CustomFormBuilder < ActionView::Helpers::FormBuilder
 end
 ```
 
-By making a couple of changes in one place, we can go back to the clean form and it will produce the same markup.
+By making a couple of changes in one place, we can go back to the clean form and it will produce the same markup as above.
 
 ```ruby
 # views/address/new.html.erb
