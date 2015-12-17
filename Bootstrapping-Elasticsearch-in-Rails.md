@@ -1,5 +1,5 @@
 ### Introduction
-Providing a way for users to find content is a common problem developers face on a seemingly daily basis. Many modern websites take advantage of open source tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [Elasticsearch](https://github.com/elastic/elasticsearch) to add powerful search capabilities to their sites.  However, integrating these tools with frameworks like Rails is hard.  SearchKick provides a simpler way to setup and take advantage of all the robustness that Elasticsearch has to offer.
+Providing a way for users to find content is a common problem developers face on a seemingly daily basis. Many modern websites take advantage of open source tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [Elasticsearch](https://github.com/elastic/elasticsearch) to add powerful search capabilities to their sites.  However, integrating these tools with frameworks like Rails is hard.  Searchkick provides a simpler way to setup and take advantage of all the robustness that Elasticsearch has to offer.
 
 
 ### Prerequisites
@@ -62,7 +62,7 @@ gem 'searchkick'
 In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can test this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 #### Setup Question Model
-Now that we have searchkick and Elasticsearch installed its time to tell our `Question` model to use searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
+Now that we have Searchkick and Elasticsearch installed its time to tell our `Question` model to use Searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
 
 ```ruby
 # app/models/question.rb
@@ -73,7 +73,7 @@ end
 ```
 
 #### Data for Search
-Now that our Question model knows how to interact with searchkick, it's time to create some data that we can use for searching. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
+Now that our Question model knows how to interact with Searchkick, it's time to create some data that we can use for searching. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
 
 ```ruby
 # Rails Console
@@ -82,7 +82,7 @@ Now that our Question model knows how to interact with searchkick, it's time to 
 > Question.create(text: "Is the food at Excella good?", answer: "Yes")
 ```
 
-Now that we've added some data, we can tell searchkick to index our newly created Question objects.
+Now that we've added some data, we can tell Searchkick to index our newly created Question objects.
 
 ```ruby
 > Question.reindex
