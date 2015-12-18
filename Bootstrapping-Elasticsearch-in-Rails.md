@@ -1,12 +1,12 @@
-### Introduction
+## Introduction
 Providing a way for users to find content is a common problem developers face on a seemingly daily basis. Many modern websites take advantage of open source tools like [Lucene](https://en.wikipedia.org/wiki/Lucene) and [Elasticsearch](https://github.com/elastic/elasticsearch) to add powerful search capabilities to their sites.  However, integrating these tools with frameworks like Rails is hard.  Searchkick provides a simpler way to setup and take advantage of all the robustness that Elasticsearch has to offer.
 
 
-### Prerequisites
+#### Prerequisites
 - Download and install [Elasticsearch](https://www.elastic.co/downloads/elasticsearch)
 - (Optional) Setup a [PostgreSQL database](https://www.digitalocean.com/community/tutorials/how-to-setup-ruby-on-rails-with-postgres)
 
-### Setup
+## Setup
 
 Since our goal is to quickly bootstrap this application, let's get started with the Rails app scaffolding!
  
@@ -19,8 +19,15 @@ rails new search_app
 rails g scaffold Question text:string answer:string
 rake db:migrate 
 ```
+Now add the following gems to your Gemfile, then run `bundle install`. 
 
-If running the migration gives you an error, that means your database isn't set up correctly. If you're using PostgreSQL, make sure your database is running and add the following configuration (with the associated values in your secrets.yml file) to `database.yml` in your rails application.
+```ruby
+# Gemfile
+
+gem 'searchkick'
+```
+#### PostgreSQL (optional)
+If you're using PostgreSQL, make sure your database is running and add the following configuration (with the associated values in your secrets.yml file) to `database.yml` in your rails application before you run your migrations. 
 
 ```yaml
 # config/database.yml
@@ -48,21 +55,13 @@ production:
 
 ```
 
-Add the following gems to your Gemfile, then run `bundle install`. 
-
-```ruby
-# Gemfile
-
-gem 'searchkick'
-```
-
 ### Search
 #### ElasticSearch Setup
 
 In order to index objects for searching locally, Elasticsearch will need to be installed and running. You can test this by running `curl 'http://localhost:9200/?pretty'`. More on that [here](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 #### Setup Question Model
-With Searchkick and Elasticsearch installed its time to tell our `Question` model to use Searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
+With Searchkick and Elasticsearch installed it's time to tell your `Question` model to use Searchkick. This will allow Question records to be indexed and searched by Elasticsearch.
 
 ```ruby
 # app/models/question.rb
@@ -73,7 +72,7 @@ end
 ```
 
 #### Data for Search
-Now that our Question model knows how to interact with Searchkick, it's time to create some data that we can use for searching. In many cases, searchable data is created by users. In this case, we just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
+Now that your Question model knows how to interact with Searchkick, let's create some data that you can use for searching. In many cases, searchable data is created by your users. In this case, you just need test data. To create some test data, fire up your console by typing `rails c` in the root directory of your Rails app. Then create the following questions:
 
 ```ruby
 # Rails Console
@@ -82,13 +81,13 @@ Now that our Question model knows how to interact with Searchkick, it's time to 
 > Question.create(text: "Is the food at Excella good?", answer: "Yes")
 ```
 
-Now that we've added some data, we can tell Searchkick to index our newly created Question objects.
+Now that you've added some data, you can tell Searchkick to index your newly created Question objects.
 
 ```ruby
 > Question.reindex
 ```
 
-Once we have an index for our questions, we can quickly test that the search functionality works in our Rails console:
+Once you have an index for our questions, you can quickly test that the search functionality works in your Rails console:
 ```ruby
 > Question.search('good')
 
@@ -96,9 +95,9 @@ Once we have an index for our questions, we can quickly test that the search fun
   Question Search (16.2ms)  curl http://localhost:9200/questions_development/_search?pretty -d '{"query":{"bool":{"must":{"dis_max":{"queries":[{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":1,"fuzziness":1,"prefix_length":0,"max_expansions":3,"analyzer":"searchkick_search2"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search"}}},{"match":{"_all":{"query":"good","operator":"and","boost":10,"analyzer":"searchkick_search2"}}}]}},"should":{"nested":{"path":"conversions","score_mode":"total","query":{"function_score":{"boost_mode":"replace","query":{"match":{"query":"good"}},"field_value_factor":{"field":"count"}}}}}}},"size":100000,"from":0,"fields":[]}'
  => #<Searchkick::Results:0x000000026897d0 @klass=Question(id: integer, text: string, slug: string, blurb: string, answer: string, created_at: datetime, updated_at: datetime), @response={"took"=>13, "timed_out"=>false, "_shards"=>{"total"=>5, "successful"=>5, "failed"=>0}, "hits"=>{"total"=>2, "max_score"=>0.03191028, "hits"=>[{"_index"=>"questions_development_20151011160326849", "_type"=>"question", "_id"=>"4", "_score"=>0.03191028}, {"_index"=>"questions_development_20151011160326849", "_type"=>"question", "_id"=>"5", "_score"=>0.03191028}]}}, @options={:page=>1, :per_page=>100000, :padding=>0, :load=>true, :includes=>nil, :json=>false}> 
 ```
-So what was that? Searchkick just curl'd our Elasticsearch server and returned results!
+So what was that? Searchkick just curl'd your Elasticsearch server and returned results!
 
-We can see our results of questions that came back below.
+You can see the results of questions that came back below.
 ```ruby
 > _.results
   Question Load (0.8ms)  SELECT "questions".* FROM "questions" WHERE "questions"."id" IN (4, 5)
@@ -108,7 +107,7 @@ We can see our results of questions that came back below.
 
 #### Using Searchkick in your application
 
-We can quickly create a view and controller for searching the data we've set up. Below you will find an example of a controller action that utilizes the search method to render the results in a view.  
+Now let's create a view and controller for searching the data you've set up. Below you will find an example of a controller action that utilizes the search method to render the results in a view.  
 
 ```ruby
 # app/controllers/search_controller.rb
@@ -130,14 +129,12 @@ If you want to display search results in a view, you can access them in a templa
 <% end %>
 ```
 
-If you are interested in learning more about how this works, check out the [github repository](https://github.com/excellalabs/nefarious-octo-kumquat) for this application. 
+If you are interested in learning more about how this works, check out [this github repository](https://github.com/excellalabs/nefarious-octo-kumquat) for a working example. 
 
 
 #### Search on Heroku
 
-Great work!
-
-If you want to provide users access to this search functionality over the internet, you'll need to deploy your application to a production web server. Heroku provides a popular platform for quick and simple app deployments. Deploying to Heroku can be a quick way to test out this search functionality in a production environment. 
+Great work!  You've built an application that lets users search, but now you want to make it available to users over the internet.  In other words, you need to deploy your application to a production web server. Heroku provides a popular platform for quick and simple app deployments. Deploying to Heroku can be a quick way to test out this search functionality in a production environment. 
 
 Heroku provides an in-depth guide on setting Rails up for Heroku deployments. You can find that [here](https://devcenter.heroku.com/articles/getting-started-with-rails4).
 
