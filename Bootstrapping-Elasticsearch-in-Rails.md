@@ -134,26 +134,28 @@ If you are interested in learning more about how this works, check out [this git
 
 #### Search on Heroku
 
-Great work!  You've built an application that lets users search, but now you want to make it available to users over the internet.  In other words, you need to deploy your application to a production web server. Heroku provides a popular platform for quick and simple app deployments. Deploying to Heroku can be a quick way to test out this search functionality in a production environment. 
+Great work!  You've built an application that lets users search, but now you want to make it available to users over the internet.  In other words, you need to deploy your application to a production web server. 
+
+Heroku provides a popular platform for quick and simple app deployments. Deploying to Heroku can be a quick way to test out this search functionality in a production environment. 
 
 Heroku provides an in-depth guide on setting Rails up for Heroku deployments. You can find that [here](https://devcenter.heroku.com/articles/getting-started-with-rails4).
 
-Once the application has been pushed up to Heroku and deployed, go ahead and add the Heroku Elasticsearch addon and set the proper environment variables. You can type these commands in your app directory, assuming the Heroku toolbelt is already installed.
+Once your application has been pushed up to Heroku and deployed, go ahead and add the Heroku Elasticsearch addon and set the proper environment variables. You can run these commands in the console from the rails app directory, assuming the [Heroku toolbelt](https://toolbelt.heroku.com/) is already installed.
 ```ruby
 heroku addons:add searchbox:starter
 heroku config:add ELASTICSEARCH_URL=`heroku config:get SEARCHBOX_URL`
 ```
 
-Before we execute a search in our production app, we must index all the questions in production. Assuming we have already migrated our database and added some test data to the questions table, lets run the reindex command on our Question model.
+Before you execute a search in your production app, you must index all the questions in production. Assuming you have already migrated our database and added some test data to the questions table, let's run the reindex command on our Question model.
 ```
 heroku run rake searchkick:reindex CLASS=Question
 ```
 
-For more details, reference the [Searchkick readme](https://github.com/ankane/searchkick#deployment).
+For more details, refer to the [Searchkick readme](https://github.com/ankane/searchkick#deployment).
 
 #### TIP: Nightly cron job to reindex
 
-In order for our search results to continually improve, it is good practice to frequently reindex search data. Heroku provides an add-on called the scheduler for this purpose. We can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and its users. 
+In order for your search results to continually improve, it is good practice to frequently reindex search data. Heroku provides an add-on called the scheduler for this purpose. You can use the scheduler to run a task on a daily, hourly, or 10-minute interval. There is no limit on the number of times your data can be reindexed. The reindexing interval should be determined based on the needs of the application and its users. 
 
 To install the scheduler, run: 
 ```
