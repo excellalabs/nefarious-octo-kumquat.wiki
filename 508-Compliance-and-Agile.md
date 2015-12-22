@@ -310,5 +310,6 @@ By making a couple of changes in one place, we can go back to the clean form and
 
 The purpose of this article was to start Agile teams thinking about 508 compliance from the beginning and to outline some helpful practices for making compliance easy and natural. Once again, by acknowledging 508 early, teams should be able to avoid any long overdue facelifts in order to make a site 508 compliant. Furthermore, outside of 508 compliance, well maintained code libraries and central components can decrease the potential for developer errors, maintain a consistent look and feel, and DRY up the code base.
 
-Testing Custom Form Builders - https://blog.pivotal.io/labs/labs/testing-custom-form-builder
-Ideas on setting default builder to your custom FormBuilder - http://calvincorreli.com/2011/11/08/how-to-set-a-default-form-builder-in-rails-3-1-while-letting-it-be-autoloaded/
+#### Additional Resources
+* [Testing Custom Form Builders](https://blog.pivotal.io/labs/labs/testing-custom-form-builder)
+* [Ideas on setting default builder to your custom FormBuilder](http://calvincorreli.com/2011/11/08/how-to-set-a-default-form-builder-in-rails-3-1-while-letting-it-be-autoloaded/)
