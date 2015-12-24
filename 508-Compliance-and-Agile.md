@@ -88,9 +88,9 @@ To address those shortcomings we could do something like the following:
 </form>
 ```
 
-We've made progress, but these modifications have introduced redundancy. Ideally we want to use the simple form syntax from before and have rails handle accessibility.  
+We've made progress, but these modifications have introduced redundancy. Ideally we want to use the simple form syntax from before and have Rails handle accessibility.  
 
-Luckily, we can extend the rails form builder to do just that. Now developers won't need to keep track of all the different nuances; it's all built in.
+Luckily, we can extend the Rails form builder to do just that. Now developers won't need to keep track of all the different nuances; it's all built in.
 
 ### Creating the FormBuilder
 
