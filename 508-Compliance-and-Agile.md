@@ -94,7 +94,7 @@ Luckily, we can extend the Rails form builder to do just that. Now developers wo
 
 ### Creating the FormBuilder
 
-First we create the skeleton FormBuilder so that we can begin to make use of it.
+First, let's create the skeleton FormBuilder so that we can begin to make use of it.
 
 ```ruby
 # lib/forms/custom_builder.rb
